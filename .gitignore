@@ -1,0 +1,25 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Environment
+.env
+.env.*
+apps/api/.env
+apps/web/.env
+
+# Build
+dist
+coverage
+.nuxt
+.output
+
+# Prisma
+.prisma
+
+# IDE
+.vscode
+
+# OS
+.DS_Store
+Thumbs.db

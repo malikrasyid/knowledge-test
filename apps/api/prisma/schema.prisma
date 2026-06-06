@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Transaction {
+  id              String   @id @default(uuid())
+  code            String   @unique
+
+  transactionDate DateTime
+
+  productType     ProductType
+
+  quantity        Int
+
+  unitPrice       Decimal
+
+  totalPrice      Decimal
+
+  paymentType     PaymentType
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+enum ProductType {
+  OLI
+  TAMBAL_BAN
+  ASURANSI
+}
+
+enum PaymentType {
+  GOPAY
+  EMONEY
+  SHOPEE
+  CASH
+}
